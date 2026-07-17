@@ -419,17 +419,17 @@ private func time(_ body: () -> Void) -> TimeInterval {
 extension RepeatingEndToEndTests {
   // A regression test against array parsing performance going non-linear.
   func testParsing_repeatingPerformance() throws {
-    let timeFor20 = time {
+    let timeFor100 = time {
       AssertParse(PerformanceTest.self, argumentGenerator(100)) { test in
         XCTAssertEqual(100, test.bundleIdentifiers.count)
       }
     }
-    let timeFor40 = time {
+    let timeFor200 = time {
       AssertParse(PerformanceTest.self, argumentGenerator(200)) { test in
         XCTAssertEqual(200, test.bundleIdentifiers.count)
       }
     }
 
-    XCTAssertLessThan(timeFor40, timeFor20 * 10)
+    XCTAssertLessThan(timeFor200, timeFor100 * 10)
   }
 }
