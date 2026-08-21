@@ -22,6 +22,48 @@ private var _debugURL: URL {
     : bundleURL
 }
 
+/// A reference-typed flag.
+///
+/// Used by tests to record that a step of the
+/// parsing pipeline (e.g. `validate()` or `run()`) has been reached.
+///
+/// This is the Swift Testing analog of `XCTestExpectation` used by
+/// `TestableParsableArguments`. Because it is a reference type, tests can
+/// hold a strong reference to the same instance created during parsing and
+/// assert on `fulfilled` after `parse(...)` returns.
+public final class TestExpectation {
+  public var fulfilled: Bool = false
+  public init() {}
+}
+
+/// Swift Testing counterpart to `TestableParsableArguments`.
+///
+/// Conforming types get a default `validate()` implementation that fulfills
+/// `didValidateExpectation`. Tests assert on the expectation directly with
+/// `#expect(command.didValidateExpectation.fulfilled)` after parsing.
+public protocol TestableSwiftTestingParsableArguments: ParsableArguments {
+  var didValidateExpectation: TestExpectation { get }
+}
+
+extension TestableSwiftTestingParsableArguments {
+  public mutating func validate() throws {
+    didValidateExpectation.fulfilled = true
+  }
+}
+
+/// Swift Testing counterpart to `TestableParsableCommand`.
+public protocol TestableSwiftTestingParsableCommand: ParsableCommand,
+  TestableSwiftTestingParsableArguments
+{
+  var didRunExpectation: TestExpectation { get }
+}
+
+extension TestableSwiftTestingParsableCommand {
+  public mutating func run() throws {
+    didRunExpectation.fulfilled = true
+  }
+}
+
 public func expectResultFailure<T, U: Error>(
   _ expression: @autoclosure () -> Result<T, U>,
   _ message: @autoclosure () -> String = "",
