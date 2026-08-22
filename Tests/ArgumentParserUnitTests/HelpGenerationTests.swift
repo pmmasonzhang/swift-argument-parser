@@ -12,7 +12,6 @@
 import ArgumentParserTestHelpers
 import Foundation
 import Testing
-import XCTest
 
 @testable import ArgumentParser
 
