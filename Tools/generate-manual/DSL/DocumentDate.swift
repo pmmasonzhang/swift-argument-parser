@@ -25,6 +25,7 @@ struct DocumentDate: MDocComponent {
     let timeZone = TimeZone(identifier: "UTC")!
     let formatter = DateFormatter()
     formatter.calendar = calendar
+    formatter.locale = Locale(identifier: "en_US_POSIX")
     formatter.timeZone = timeZone
     formatter.dateFormat = "MMMM"
     self.month = formatter.string(from: date)

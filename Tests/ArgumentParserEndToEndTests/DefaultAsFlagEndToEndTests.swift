@@ -182,7 +182,7 @@ extension DefaultAsFlagEndToEndTests {
 
   func implTestDefaultAsFlagWithTerminatorValueBeforeTerminator(
     optionValue: String,
-    file: StaticString = #file,
+    file: StaticString = #filePath,
     line: UInt = #line
   ) throws {
     // --option custom -- other
